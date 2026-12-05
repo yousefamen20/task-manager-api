@@ -1,6 +1,8 @@
+
 const express = require('express');
 const mongoose = require('mongoose');
 const taskRoutes = require('./routes/tasks');
+const connectDB = require('./db');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -15,6 +17,18 @@ app.get('/api/health', (req, res) => {
     db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
   });
 });
+
+// Connect to MongoDB only when running on Vercel
+if (process.env.VERCEL === '1') {
+  app.use('/api/tasks', async (req, res, next) => {
+    try {
+      await connectDB();
+      next();
+    } catch (error) {
+      next(error);
+    }
+  });
+}
 
 app.use('/api/tasks', taskRoutes);
 
