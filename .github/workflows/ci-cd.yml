@@ -23,3 +23,24 @@ jobs:
 
       - name: Run Tests
         run: npm test
+
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Prepare build files
+        run: |
+          mkdir build
+          cp -r src build/
+          cp package.json build/
+          cp package-lock.json build/
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: task-management-api-build
+          path: build/
