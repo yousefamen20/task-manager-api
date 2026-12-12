@@ -13,6 +13,9 @@ app.use(express.json());
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
+    app: 'Task Management API',
+    version: '1.0.0',
+    message: 'API is running successfully',
     uptime: process.uptime(),
     db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
   });
