@@ -121,3 +121,8 @@ describe('DELETE /api/tasks/:id', () => {
     expect(res.status).toBe(404);
   });
 });
+// describe('Intentional Failure Test', () => {
+//   it('should fail intentionally', () => {
+//     expect(1).toBe(2);
+//   });
+// });
